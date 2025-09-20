@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>App-Entwickler Portfolio - Projektdetail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Lora:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#B91C1C", // A classic newspaper red
+                        "background-light": "#FDFBF7", // Off-white, paper-like
+                        "background-dark": "#1A1A1A", // Dark charcoal
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Lora", "serif"],
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .newspaper-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+        .span-12 {
+            grid-column: span 12;
+        }
+        .span-8 {
+            grid-column: span 8;
+        }
+        .span-7 {
+            grid-column: span 7;
+        }
+        .span-6 {
+            grid-column: span 6;
+        }
+        .span-5 {
+            grid-column: span 5;
+        }
+        .span-4 {
+            grid-column: span 4;
+        }
+        @media (max-width: 1024px) {
+            .lg-span-8,
+            .lg-span-7,
+            .lg-span-6,
+            .lg-span-5,
+            .lg-span-4,
+            .lg-span-3 {
+                grid-column: span 12;
+            }
+        }
+        .wireframe-placeholder {
+            background-color: #E0E0E0;
+            border: 2px dashed #BDBDBD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: #757575;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .wireframe-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(189, 189, 189, 0.2) 10px,
+                    rgba(189, 189, 189, 0.2) 20px);
+        }
+        .wireframe-placeholder .icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body text-black dark:text-gray-300">
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+<header class="border-b-4 border-black dark:border-gray-600 pb-4 mb-8">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display text-5xl md:text-7xl font-bold text-black dark:text-white">The App Developer's Post</h1>
+</div>
+<div class="text-right text-sm text-gray-700 dark:text-gray-400">
+<p>Ausgabe Nr. 24 - Projektausgabe</p>
+<p>Donnerstag, 24. Oktober 2024</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 border-t border-b border-gray-400 dark:border-gray-700 py-1">
+<nav class="flex space-x-6">
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Home</a>
+<a class="font-bold text-sm text-primary dark:text-primary underline" href="#">Showcase</a>
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Über Mich</a>
+<a class="font-bold text-sm hover:text-primary dark:hover:text-primary" href="#">Kontakt</a>
+</nav>
+<div class="text-sm">Projekt: Abode</div>
+</div>
+</header>
+<main class="newspaper-grid">
+<section class="span-12">
+<h2 class="font-display text-5xl font-bold mb-2 text-primary dark:text-primary">Projekt-Spotlight: Abode</h2>
+<p class="text-lg text-gray-700 dark:text-gray-400">Eine innovative App zur Immobiliensuche, die das Finden eines neuen Zuhauses so einfach wie Wischen macht.</p>
+</section>
+<article class="lg-span-8 span-12">
+<div class="wireframe-placeholder h-96 w-full mb-6">
+<span class="material-icons icon">apps</span>
+<span>App-Screenshot / Feature-Collage</span>
+</div>
+<div class="prose prose-lg dark:prose-invert max-w-none font-body">
+<h3 class="font-display font-bold text-black dark:text-white">Die Herausforderung</h3>
+<p>Der traditionelle Prozess der Immobiliensuche ist oft zeitaufwändig und frustrierend. Nutzer müssen unzählige unpassende Inserate durchforsten und komplexe Filter bedienen. Ziel war es, eine mobile Anwendung zu entwickeln, die diesen Prozess vereinfacht und zu einem ansprechenden Erlebnis macht.</p>
+<h3 class="font-display font-bold text-black dark:text-white">Meine Lösung</h3>
+<p>Abode führt ein intuitives, kartenbasiertes "Swipe"-Interface ein, das von beliebten Dating-Apps inspiriert ist. Ein Wisch nach rechts speichert ein Objekt in den Favoriten, ein Wisch nach links verwirft es. Dieser spielerische Ansatz reduziert die kognitive Belastung und macht die Suche unterhaltsamer. Die App nutzt Geolokalisierung, um relevante Angebote in der Nähe anzuzeigen, und lernt aus den Vorlieben des Nutzers, um zukünftige Vorschläge zu personalisieren.</p>
+<h3 class="font-display font-bold text-black dark:text-white">Technischer Einblick</h3>
+<ul>
+<li><strong>Frontend:</strong> Entwickelt in Swift mit SwiftUI für ein natives iOS-Erlebnis, das eine flüssige Performance und tiefe Systemintegration gewährleistet.</li>
+<li><strong>Backend:</strong> Firebase Firestore dient als Echtzeit-Datenbank für Immobilieninserate und Nutzerdaten. Firebase Authentication sorgt für eine sichere und einfache Benutzeranmeldung.</li>
+<li><strong>APIs:</strong> Integration der Google Maps API zur Visualisierung von Immobilienstandorten und zur Berechnung von Pendelzeiten.</li>
+</ul>
+</div>
+</article>
+<aside class="lg-span-4 span-12 lg:pl-8">
+<div class="border-l-4 border-primary dark:border-primary pl-4 mb-8">
+<h4 class="font-display font-bold text-xl text-black dark:text-white">Auf einen Blick</h4>
+<ul class="list-none space-y-2 mt-2 text-gray-700 dark:text-gray-400">
+<li><strong>Projekt:</strong> Abode</li>
+<li><strong>Typ:</strong> Mobile App (iOS)</li>
+<li><strong>Rolle:</strong> Lead Developer, UI/UX Designer</li>
+<li><strong>Zeitraum:</strong> 3 Monate</li>
+<li><strong>Status:</strong> MVP veröffentlicht</li>
+</ul>
+</div>
+<div class="wireframe-placeholder h-48 w-full mb-6">
+<span class="material-icons icon">palette</span>
+<span>Design-System / Farbpalette</span>
+</div>
+<div class="wireframe-placeholder h-64 w-full">
+<span class="material-icons icon">code</span>
+<span>Code-Snippet / Architektur-Diagramm</span>
+</div>
+</aside>
+<section class="span-12 border-t-2 border-black dark:border-gray-600 mt-8 pt-6">
+<h3 class="font-display text-3xl font-bold mb-4 text-black dark:text-white">Weitere Projekte im Showcase</h3>
+<div class="newspaper-grid">
+<div class="lg-span-4 span-12">
+<div class="wireframe-placeholder h-40 w-full mb-2">
+<span class="material-icons icon">qr_code_scanner</span>
+</div>
+<h4 class="font-display text-xl font-bold">QR-Ticket-System</h4>
+<p class="text-sm text-gray-700 dark:text-gray-400">Robuste Scanner-App für Event-Einlasskontrollen.</p>
+<a class="text-primary dark:text-primary font-bold text-sm mt-2 inline-block" href="#">Mehr erfahren →</a>
+</div>
+<div class="lg-span-4 span-12">
+<div class="wireframe-placeholder h-40 w-full mb-2">
+<span class="material-icons icon">task_alt</span>
+</div>
+<h4 class="font-display text-xl font-bold">Taskify</h4>
+<p class="text-sm text-gray-700 dark:text-gray-400">Gamifizierte To-Do-Liste zur Steigerung der Produktivität.</p>
+<a class="text-primary dark:text-primary font-bold text-sm mt-2 inline-block" href="#">Mehr erfahren →</a>
+</div>
+<div class="lg-span-4 span-12">
+<div class="wireframe-placeholder h-40 w-full mb-2">
+<span class="material-icons icon">cloud_upload</span>
+</div>
+<h4 class="font-display text-xl font-bold">Cloud Sync Service</h4>
+<p class="text-sm text-gray-700 dark:text-gray-400">Backend-Lösung für die plattformübergreifende Datensynchronisation.</p>
+<a class="text-primary dark:text-primary font-bold text-sm mt-2 inline-block" href="#">Mehr erfahren →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t-4 border-black dark:border-gray-600 mt-12 pt-4 text-center text-xs text-gray-600 dark:text-gray-500">
+<p>© 2024 App-Entwickler Portfolio. Alle Rechte vorbehalten.</p>
+<p>Ein Design inspiriert von klassischen Zeitungen, umgesetzt mit modernen Web-Technologien.</p>
+</footer>
+</div>
+
+</body></html>
